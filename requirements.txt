@@ -1,0 +1,26 @@
+# Python 3.12, x86-64. Windows is the tested CPU environment.
+# PyTorch and DGL require the NumPy 1.x ABI in this setup.
+numpy==1.26.4
+torch==2.2.1
+torchdata==0.7.1
+dgl==2.2.1 ; sys_platform == "win32"
+dgl==2.1.0 ; sys_platform == "linux"
+
+# DGL dataset and GraphBolt imports
+packaging>=23
+PyYAML>=6,<7
+pydantic>=2,<3
+
+# Molecular graphs, training and evaluation
+rdkit==2024.3.5
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
+joblib>=1.3,<2
+tqdm>=4.66,<5
+
+# PPB baselines and plots
+dgllife==0.3.2
+lightgbm==4.6.0
+matplotlib==3.9.4
+contourpy<1.4
