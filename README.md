@@ -4,16 +4,21 @@ GQCE simulates a quantum circuit on each atom’s local neighborhood, then updat
 
 ## Training environment
 
-The experiments used an **NVIDIA GeForce RTX 4090**. For GPU training on Linux, use CUDA-enabled builds of PyTorch and DGL compatible with each other and your NVIDIA driver.
+The experiments used an **NVIDIA GeForce RTX 4090**. The following Linux x86-64 setup uses Python 3.12 and CUDA 12.1 wheels as a reference. The exact software versions used in the experiments have not been verified.
 
-Use [requirements.txt](requirements.txt) as a reference for the remaining dependencies. The Linux package list is untested, and the exact software versions used for training have not been verified.
+In a fresh environment with a compatible NVIDIA driver, run these commands from the repository root.
+
+```bash
+python -m pip install torch==2.2.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements.txt dgl==2.1.0+cu121 -f https://data.dgl.ai/wheels/cu121/repo.html
+```
 
 ## Quick check
 
-From the repository root, check that PyTorch detects the GPU, then run a small CPU test.
+Check that PyTorch detects the GPU and DGL can move a graph to it. Then run the CPU smoke test.
 
 ```bash
-python -c "import torch; print(torch.cuda.get_device_name(0))"
+python -c "import torch, dgl; print(torch.cuda.get_device_name(0), dgl.graph(([0], [1])).to('cuda').device)"
 python tools/smoke_ppb.py
 ```
 

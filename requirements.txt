@@ -1,10 +1,9 @@
-# Python 3.12, x86-64. Windows is the tested CPU environment.
+# Linux x86-64, Python 3.12. See README.md for CUDA wheel selection.
 # PyTorch and DGL require the NumPy 1.x ABI in this setup.
 numpy==1.26.4
 torch==2.2.1
 torchdata==0.7.1
-dgl==2.2.1 ; sys_platform == "win32"
-dgl==2.1.0 ; sys_platform == "linux"
+dgl==2.1.0
 
 # DGL dataset and GraphBolt imports
 packaging>=23
